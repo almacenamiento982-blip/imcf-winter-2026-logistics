@@ -383,7 +383,7 @@ function idioma(l){
   LANG=l;document.documentElement.lang=l;try{localStorage.setItem('imcf-log-lang',l);localStorage.removeItem('imcf-log-datos')}catch(e){}
   document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T(e.getAttribute('data-t'))});
   document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
-  pintarFijos();pintarPendientes();pintarCal();pintarWA();pintarEM()}
+  pintarFijos();pintarPendientes();pintarCal();pintarWA();pintarEM();document.dispatchEvent(new Event('imcf-render'))}
 
 var tt=null;
 function aviso(t){var e=document.getElementById('toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},3200)}
@@ -404,5 +404,6 @@ document.addEventListener('click',function(ev){
 idioma(LANG);
 })();
 </script>
+<script src="revision.js?v=1"></script>
 </body>
 </html>
