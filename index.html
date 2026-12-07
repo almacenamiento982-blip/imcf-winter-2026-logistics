@@ -59,6 +59,9 @@ table.cal a{color:var(--rosao);font-weight:700}
 .burbuja{background:#dcf8c6;border-radius:10px 2px 10px 10px;padding:10px 12px;white-space:pre-wrap;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 .hueco{background:#ffd0d6;border:1px dashed #c0392b;border-radius:4px;padding:0 4px;font-weight:700}
 .nota{font-size:13px;color:var(--gris);margin-top:8px}
+.pieza{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.pieza img{width:170px;height:auto;aspect-ratio:4/5;border-radius:8px;border:1px solid var(--linea);display:block}
+.pieza p{margin:0 0 8px;color:var(--gris);font-size:13px;max-width:260px}
+a.b{display:inline-block;border-radius:6px;background:var(--rosa);color:var(--negro);font:800 12.5px 'Archivo W',Arial;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;text-decoration:none}
 .correo{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:14px;margin-bottom:18px;scroll-margin-top:70px}
 .correo dl{margin:8px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px}
 .correo dt{font-weight:800}.correo dd{margin:0;overflow-wrap:anywhere}
@@ -121,7 +124,8 @@ var UI={
   falta_n:'Faltan {n} datos por llenar',falta_0:'Todos los datos están llenos',
   c_sub:'Fechas sugeridas. Los correos van a las familias que ya pagaron; quien pague después recibe el correo 1 y el enlace del grupo.',
   th_fecha:'Cuándo',th_canal:'Canal',th_msg:'Mensaje',
-  w_sub:'Cada mensaje en inglés y en español. Lo que está resaltado entre corchetes falta por confirmar: reemplazarlo antes de enviar.',
+  w_sub:'Cada mensaje en inglés y en español; los momentos principales llevan imagen (4:5). Lo resaltado entre corchetes falta por confirmar: reemplazarlo antes de enviar.',
+  img_txt:'Enviar la imagen con este mensaje como texto.',img_btn:'Descargar imagen',
   e_sub:'Remitente: Inter Miami CF Camps <info@intermiamicfcamps.com>. Cada correo va en inglés con un resumen en español.',
   c_en:'Copiar en inglés',c_es:'Copiar en español',c_dos:'Copiar los dos',c_asunto:'Copiar asunto',c_pre:'Copiar preheader',c_html:'Copiar HTML',d_html:'Descargar HTML',
   asunto:'Asunto',pre:'Preheader',para:'Para',copiado:'Copiado',copiado_falta:'Copiado. Ojo: este texto tiene {n} datos por confirmar entre corchetes',enlace_ok:'Enlace copiado. Quien lo abra ve estos datos ya llenos.',borrar_conf:'¿Borrar los datos que llenaste?',
@@ -134,7 +138,8 @@ var UI={
   falta_n:'{n} details still to fill in',falta_0:'All details are filled in',
   c_sub:'Suggested dates. Emails go to families who have paid; anyone paying later gets email 1 and the group link.',
   th_fecha:'When',th_canal:'Channel',th_msg:'Message',
-  w_sub:'Each message in English and Spanish. Anything highlighted in brackets is still to be confirmed: replace it before sending.',
+  w_sub:'Each message in English and Spanish; key moments come with an image (4:5). Anything highlighted in brackets is still to be confirmed: replace it before sending.',
+  img_txt:'Send the image with this message as its caption.',img_btn:'Download image',
   e_sub:'Sender: Inter Miami CF Camps <info@intermiamicfcamps.com>. Each email is in English with a Spanish summary.',
   c_en:'Copy English',c_es:'Copy Spanish',c_dos:'Copy both',c_asunto:'Copy subject',c_pre:'Copy preheader',c_html:'Copy HTML',d_html:'Download HTML',
   asunto:'Subject',pre:'Preheader',para:'To',copiado:'Copied',copiado_falta:'Copied. Note: this text has {n} details in brackets still to confirm',enlace_ok:'Link copied. Whoever opens it sees these details already filled in.',borrar_conf:'Clear the details you filled in?',
@@ -349,12 +354,14 @@ function pintarCal(){
   filas.push({f:T('cuando_falte'),c:'em',t:EM[4].t[i()].replace(/^\d · /,''),a:'e5'});
   document.getElementById('cal').innerHTML=filas.map(function(x){return '<tr><td><b>'+esc(x.f)+'</b></td><td><span class="chip '+x.c+'">'+(x.c==='wa'?'WhatsApp':'Email')+'</span></td><td><a href="#'+x.a+'">'+esc(x.t)+'</a></td></tr>'}).join('')}
 function orden(f,h){var m=/(Dec|Jan) (\d+)/.exec(f),hm=/(\d+):(\d+) (AM|PM)/.exec(h),hh=(+hm[1]%12)+(hm[3]==='PM'?12:0);return (m[1]==='Jan'?100+ +m[2]:+m[2])*10000+hh*100+ +hm[2]}
+var IMG={w01:'wa1_welcome',w02:'wa2_one_week',w03:'wa3_uniform_pickup',w04:'wa3_uniform_pickup',w05:'wa4_tomorrow',w11:'wa5_closing',w12:'wa5_closing',w13:'wa6_thanks'};
+function pieza(id){var n=IMG[id];if(!n)return '';var u='assets/wa/'+n+'.jpg';return '<div class="pieza"><a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="" loading="lazy" width="1080" height="1350"></a><div><p>'+T('img_txt')+'</p><a class="b" href="'+u+'" download="IMCF_'+n+'.jpg">'+T('img_btn')+'</a></div></div>'}
 function pintarWA(){
   var ult='';
   document.getElementById('wa').innerHTML=WA.map(function(m){
     var grupo=m.extra?T('cuando_falte'):m.fecha[i()],cab='';
     if(grupo!==ult){cab='<div class="dia">'+esc(grupo)+'</div>';ult=grupo}
-    return cab+'<article class="msg" id="'+m.id+'"><h3>'+esc(m.t[i()])+'</h3><div class="cuando">'+(m.extra?'':esc(m.hora))+(m.nota?' · '+esc(m.nota[i()]):'')+'</div><div class="dos">'
+    return cab+'<article class="msg" id="'+m.id+'"><h3>'+esc(m.t[i()])+'</h3><div class="cuando">'+(m.extra?'':esc(m.hora))+(m.nota?' · '+esc(m.nota[i()]):'')+'</div>'+pieza(m.id)+'<div class="dos">'
       +['en','es'].map(function(l){return '<div class="fondo"><span class="eti">'+(l==='en'?'English':'Español')+'</span><div class="burbuja" data-m="'+m.id+'" data-l="'+l+'">'+burbuja(m[l],l)+'</div><button type="button" class="b" data-copiar="'+m.id+'" data-l="'+l+'">'+T(l==='en'?'c_en':'c_es')+'</button></div>'}).join('')
       +'</div><div class="acc"><button type="button" class="b rosa" data-copiar="'+m.id+'" data-l="dos">'+T('c_dos')+'</button></div></article>'}).join('')}
 function pintarEM(){
