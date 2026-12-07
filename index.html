@@ -328,24 +328,24 @@ function correoHTML(c,envio){
 /* ---------- pendientes por confirmar ---------- */
 var PEND=[
  [['Datos que faltan para enviar los correos','Missing details needed to send the emails'],[
-  ['Enlace del grupo de WhatsApp (grupo nuevo de invierno)','WhatsApp group link (new winter group)'],
-  ['Contacto del camp: nombre y teléfono','Camp contact: name and phone'],
-  ['Entrada y parqueo','Entrance and parking'],
-  ['Quién puede recoger a los niños','Who can pick up the children'],
-  ['Cambio de talla del uniforme','Uniform size exchange'],
-  ['Canilleras y otro equipo','Shin guards and other gear'],
-  ['Plan por lluvia o rayos','Rain or lightning plan'],
-  ['Si hay niños con alergias (en el verano se pidió no llevar maní)','Any children with allergies (in summer we asked families not to bring peanuts)']]],
+  ['Enlace del grupo de WhatsApp (grupo nuevo de invierno)','WhatsApp group link (new winter group)','p_wa_link'],
+  ['Contacto del camp: nombre y teléfono','Camp contact: name and phone','p_contact'],
+  ['Entrada y parqueo','Entrance and parking','p_parking'],
+  ['Quién puede recoger a los niños','Who can pick up the children','p_pickup'],
+  ['Cambio de talla del uniforme','Uniform size exchange','p_exchange'],
+  ['Canilleras y otro equipo','Shin guards and other gear','p_gear'],
+  ['Plan por lluvia o rayos','Rain or lightning plan','p_weather'],
+  ['Si hay niños con alergias (en el verano se pidió no llevar maní)','Any children with allergies (in summer we asked families not to bring peanuts)','p_allergy']]],
  [['Confirmar si va igual que en el camp de verano','Confirm whether it stays as in the summer camp'],[
-  ['Llegada de 8:00 a 8:30 a. m. (en el NU Stadium fue de 8:00 a 8:15)','Arrival from 8:00 to 8:30 AM (at NU Stadium it was 8:00 to 8:15)'],
-  ['Ceremonia de apertura a las 9:00 a. m. del día 1','Opening ceremony at 9:00 AM on day 1'],
-  ['Salida a las 12:30 p. m.','Pick-up at 12:30 PM'],
-  ['Traer snack saludable, botella de agua y el uniforme completo','Bring a healthy snack, a water bottle and the full uniform'],
-  ['No se permiten taches metálicos','No metal cleats allowed'],
-  ['Ceremonia de premios y cierre el miércoles 30: padres 11:30, ceremonia 11:45, certificados y Camp Winner','Awards and closing ceremony on Wednesday 30: parents 11:30, ceremony 11:45, certificates and Camp Winner']]],
+  ['Llegada de 8:00 a 8:30 a. m. (en el NU Stadium fue de 8:00 a 8:15)','Arrival from 8:00 to 8:30 AM (at NU Stadium it was 8:00 to 8:15)','p_arrival'],
+  ['Ceremonia de apertura a las 9:00 a. m. del día 1','Opening ceremony at 9:00 AM on day 1','p_ceremony'],
+  ['Salida a las 12:30 p. m.','Pick-up at 12:30 PM','p_dismissal'],
+  ['Traer snack saludable, botella de agua y el uniforme completo','Bring a healthy snack, a water bottle and the full uniform','p_bring'],
+  ['No se permiten taches metálicos','No metal cleats allowed','p_cleats'],
+  ['Ceremonia de premios y cierre el miércoles 30: padres 11:30, ceremonia 11:45, certificados y Camp Winner','Awards and closing ceremony on Wednesday 30: parents 11:30, ceremony 11:45, certificates and Camp Winner','p_closing']]],
  [['Se pueden definir después','Can be defined later'],[
-  ['Enlace de las fotos del camp (correo 4)','Camp photos link (email 4)'],
-  ['Próximo camp: fecha e información (correo 4)','Next camp: date and information (email 4)']]]
+  ['Enlace de las fotos del camp (correo 4)','Camp photos link (email 4)','p_photos'],
+  ['Próximo camp: fecha e información (correo 4)','Next camp: date and information (email 4)','p_next']]]
 ];
 
 /* ---------- pintar ---------- */
@@ -353,7 +353,7 @@ function T(k){return UI[LANG][k]}
 function i(){return LANG==='es'?0:1}
 function pintarFijos(){document.getElementById('fijos').innerHTML=FIJOS.map(function(f){return '<div class="fijo"><small>'+esc(f[0][i()])+'</small>'+esc(f[1][i()])+'</div>'}).join('')}
 function pintarPendientes(){document.getElementById('pendientes').innerHTML='<h3>'+(LANG==='es'?'Pendientes por confirmar antes de enviar':'To confirm before sending')+'</h3>'
-  +PEND.map(function(g){return '<h4>'+esc(g[0][i()])+'</h4><ul>'+g[1].map(function(x){return '<li>'+esc(x[i()])+'</li>'}).join('')+'</ul>'}).join('')}
+  +PEND.map(function(g){return '<h4>'+esc(g[0][i()])+'</h4><ul>'+g[1].map(function(x){return '<li data-p="'+x[2]+'">'+esc(x[i()])+'</li>'}).join('')+'</ul>'}).join('')}
 function pintarCal(){
   var filas=[];
   WA.filter(function(m){return !m.extra}).forEach(function(m,n){filas.push({o:n,f:m.fecha[i()]+' · '+m.hora,c:'wa',t:m.t[i()],a:m.id,k:orden(m.fecha[1],m.hora)})});
@@ -404,6 +404,6 @@ document.addEventListener('click',function(ev){
 idioma(LANG);
 })();
 </script>
-<script src="revision.js?v=1"></script>
+<script src="revision.js?v=2"></script>
 </body>
 </html>
