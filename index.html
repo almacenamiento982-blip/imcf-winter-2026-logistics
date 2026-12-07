@@ -37,23 +37,12 @@ h2{font-size:clamp(19px,4vw,26px);border-left:8px solid var(--rosa);padding-left
 .fijos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .fijo{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:12px 14px}
 .fijo small{display:block;color:var(--gris);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
-.ley{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;margin:16px 0 10px}
-.ley span::before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.ley .l-ver::before{background:#ffe2a8}.ley .l-bla::before{background:#ffd0d6;border:1px dashed #c0392b}
-.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
-.campo{border-radius:10px;padding:11px 12px;background:#fff;border:1px solid var(--linea)}
-.campo.verano{background:#fff7e6;border-color:#f0d49a}
-.campo.blanco.vacio{background:#fff0f2;border:1px dashed #c0392b}
-.campo label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
-.campo label em{font-style:normal;font-weight:400;color:var(--gris)}
-.campo textarea{resize:vertical;line-height:1.4}
-.campo input,.campo textarea{width:100%;border:1px solid #cfc6c9;border-radius:7px;padding:9px 10px;font:14px 'Archivo W',Arial;background:#fff;margin-top:5px}
-.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.pend{margin-top:18px}.pend h3{font-size:16px;margin-bottom:4px}.pend h4{margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--rosao)}
+.pend ul{margin:0;padding-left:20px}.pend li{margin:3px 0}
 button.b{border:0;border-radius:6px;background:var(--negro);color:var(--rosa);font:800 12.5px 'Archivo W',Arial;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;cursor:pointer}
 button.b.rosa{background:var(--rosa);color:var(--negro)}
 button.b.sec{background:#fff;color:var(--negro);border:1px solid #cfc6c9}
-.falta{font-size:13px;color:#c0392b;font-weight:700}
-.falta.ok{color:#1f7a46}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
 table.cal{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linea);border-radius:10px;overflow:hidden}
 table.cal th,table.cal td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--linea);vertical-align:top}
 table.cal th{background:var(--negro);color:var(--rosa);font-size:11px;text-transform:uppercase;letter-spacing:1px}
@@ -76,7 +65,7 @@ table.cal a{color:var(--rosao);font-weight:700}
 .correo iframe{width:100%;border:1px solid var(--linea);border-radius:10px;background:#efe9ec;height:620px}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--negro);color:#fff;border-radius:8px;padding:11px 18px;font-weight:700;font-size:14px;z-index:20;max-width:92vw;text-align:center}
 footer{background:var(--negro);color:#bbb;text-align:center;padding:22px 14px;font-size:13px}
-@media (max-width:760px){.dos{grid-template-columns:1fr}.campos{grid-template-columns:1fr}.lang{position:static;display:inline-flex;margin-bottom:10px}
+@media (max-width:760px){.dos{grid-template-columns:1fr}.lang{position:static;display:inline-flex;margin-bottom:10px}
  table.cal thead{display:none}table.cal tr{display:block;padding:8px 0;border-bottom:1px solid var(--linea)}table.cal td{display:block;border:0;padding:2px 12px}}
 </style>
 </head>
@@ -95,13 +84,7 @@ footer{background:var(--negro);color:#bbb;text-align:center;padding:22px 14px;fo
     <h2 data-t="n_datos"></h2>
     <p class="sub" data-t="d_sub"></p>
     <div class="fijos" id="fijos"></div>
-    <div class="ley"><span class="l-ver" data-t="ley_ver"></span><span class="l-bla" data-t="ley_bla"></span></div>
-    <div class="campos" id="campos"></div>
-    <div class="acc">
-      <button type="button" class="b" id="compartir" data-t="b_compartir"></button>
-      <button type="button" class="b sec" id="limpiar" data-t="b_limpiar"></button>
-      <span class="falta" id="falta"></span>
-    </div>
+    <div class="caja pend" id="pendientes"></div>
   </section>
   <section id="calendario">
     <h2 data-t="n_cal"></h2>
@@ -132,29 +115,29 @@ var MAPA='https://maps.google.com/?q=1350+NW+55th+St+Fort+Lauderdale+FL+33309';
 var UI={
  es:{titulo:'Comunicación a familias inscritas',bajada:'Inter Miami CF Winter Camp 2026 · mensajes del grupo de WhatsApp y correos de logística',
   n_datos:'Datos del camp',n_cal:'Calendario',n_wa:'WhatsApp del grupo',n_em:'Correos',
-  d_sub:'Lo confirmado va fijo. Los demás datos se llenan aquí una sola vez y aparecen solos en todos los mensajes y correos.',
+  d_sub:'Datos confirmados y lista de pendientes por confirmar antes de enviar.',
   ley_ver:'Como en el camp de verano: confirmar',ley_bla:'Falta: lo llena quien envía',
   b_compartir:'Copiar enlace con estos datos',b_limpiar:'Borrar lo que llené',
   falta_n:'Faltan {n} datos por llenar',falta_0:'Todos los datos están llenos',
   c_sub:'Fechas sugeridas. Los correos van a las familias que ya pagaron; quien pague después recibe el correo 1 y el enlace del grupo.',
   th_fecha:'Cuándo',th_canal:'Canal',th_msg:'Mensaje',
-  w_sub:'Cada mensaje en inglés y en español. Copiar, pegar en el grupo y enviar. Lo resaltado en rojo todavía falta por llenar.',
+  w_sub:'Cada mensaje en inglés y en español. Lo que está resaltado entre corchetes falta por confirmar: reemplazarlo antes de enviar.',
   e_sub:'Remitente: Inter Miami CF Camps <info@intermiamicfcamps.com>. Cada correo va en inglés con un resumen en español.',
   c_en:'Copiar en inglés',c_es:'Copiar en español',c_dos:'Copiar los dos',c_asunto:'Copiar asunto',c_pre:'Copiar preheader',c_html:'Copiar HTML',d_html:'Descargar HTML',
-  asunto:'Asunto',pre:'Preheader',para:'Para',copiado:'Copiado',copiado_falta:'Copiado. Ojo: quedan {n} espacios por llenar en este texto',enlace_ok:'Enlace copiado. Quien lo abra ve estos datos ya llenos.',borrar_conf:'¿Borrar los datos que llenaste?',
+  asunto:'Asunto',pre:'Preheader',para:'Para',copiado:'Copiado',copiado_falta:'Copiado. Ojo: este texto tiene {n} datos por confirmar entre corchetes',enlace_ok:'Enlace copiado. Quien lo abra ve estos datos ya llenos.',borrar_conf:'¿Borrar los datos que llenaste?',
   confirmar:'confirmar',en:'inglés',esl:'español',cuando_falte:'Cuando haga falta'},
  en:{titulo:'Registered families communication',bajada:'Inter Miami CF Winter Camp 2026 · WhatsApp group messages and logistics emails',
   n_datos:'Camp details',n_cal:'Calendar',n_wa:'WhatsApp group',n_em:'Emails',
-  d_sub:'Confirmed details are fixed. Fill in the rest here once and they appear in every message and email.',
+  d_sub:'Confirmed details and the list of items to confirm before sending.',
   ley_ver:'As in the summer camp: confirm',ley_bla:'Missing: filled in by the sender',
   b_compartir:'Copy link with these details',b_limpiar:'Clear what I filled in',
   falta_n:'{n} details still to fill in',falta_0:'All details are filled in',
   c_sub:'Suggested dates. Emails go to families who have paid; anyone paying later gets email 1 and the group link.',
   th_fecha:'When',th_canal:'Channel',th_msg:'Message',
-  w_sub:'Each message in English and Spanish. Copy, paste in the group and send. Anything highlighted in red is still missing.',
+  w_sub:'Each message in English and Spanish. Anything highlighted in brackets is still to be confirmed: replace it before sending.',
   e_sub:'Sender: Inter Miami CF Camps <info@intermiamicfcamps.com>. Each email is in English with a Spanish summary.',
   c_en:'Copy English',c_es:'Copy Spanish',c_dos:'Copy both',c_asunto:'Copy subject',c_pre:'Copy preheader',c_html:'Copy HTML',d_html:'Download HTML',
-  asunto:'Subject',pre:'Preheader',para:'To',copiado:'Copied',copiado_falta:'Copied. Note: {n} blanks are still empty in this text',enlace_ok:'Link copied. Whoever opens it sees these details already filled in.',borrar_conf:'Clear the details you filled in?',
+  asunto:'Subject',pre:'Preheader',para:'To',copiado:'Copied',copiado_falta:'Copied. Note: this text has {n} details in brackets still to confirm',enlace_ok:'Link copied. Whoever opens it sees these details already filled in.',borrar_conf:'Clear the details you filled in?',
   confirmar:'confirm',en:'English',esl:'Spanish',cuando_falte:'When needed'}
 };
 
@@ -189,10 +172,8 @@ var CAMPOS=[
 ];
 var LAB={};CAMPOS.forEach(function(c){LAB[c[0]]=c[3]});
 
-var V={};   // valores llenados: V[id] o V[id+'_en'] / V[id+'_es']
-function defecto(c,l){if(c[1]!=='verano')return '';return c[2]?c[4][l==='es'?1:0]:c[4][0]}
-function clave(c,l){return c[2]?c[0]+'_'+l:c[0]}
-function valor(id,l){var c=CAMPOS.filter(function(x){return x[0]===id})[0],k=clave(c,l);return Object.prototype.hasOwnProperty.call(V,k)?V[k]:defecto(c,l)}
+/* Solo lo que se usó en el verano va prellenado; lo demás queda entre corchetes en los textos. */
+function valor(id,l){var c=CAMPOS.filter(function(x){return x[0]===id})[0];if(c[1]!=='verano')return '';return c[2]?c[4][l==='es'?1:0]:c[4][0]}
 
 /* ---------- WhatsApp ---------- */
 var WA=[
@@ -324,20 +305,34 @@ function correoHTML(c,envio){
    +'<tr><td style="padding:16px 30px 24px;background:#f7eef2;'+F+'font-size:14px;line-height:21px;color:#333;"><b>En español:</b> '+res+'</td></tr></table></td></tr></table>\n'
    +(envio?'[[trackingImage]]\n':'')+'</body></html>'}
 
+/* ---------- pendientes por confirmar ---------- */
+var PEND=[
+ [['Datos que faltan para enviar los correos','Missing details needed to send the emails'],[
+  ['Enlace del grupo de WhatsApp (grupo nuevo de invierno)','WhatsApp group link (new winter group)'],
+  ['Contacto del camp: nombre y teléfono','Camp contact: name and phone'],
+  ['Entrada y parqueo','Entrance and parking'],
+  ['Quién puede recoger a los niños','Who can pick up the children'],
+  ['Cambio de talla del uniforme','Uniform size exchange'],
+  ['Canilleras y otro equipo','Shin guards and other gear'],
+  ['Plan por lluvia o rayos','Rain or lightning plan']]],
+ [['Confirmar si va igual que en el camp de verano','Confirm whether it stays as in the summer camp'],[
+  ['Llegada de 8:00 a 8:30 a. m.','Arrival from 8:00 to 8:30 AM'],
+  ['Ceremonia de apertura a las 9:00 a. m. del día 1','Opening ceremony at 9:00 AM on day 1'],
+  ['Salida a las 12:30 p. m.','Pick-up at 12:30 PM'],
+  ['Traer snack saludable, botella de agua y el uniforme completo','Bring a healthy snack, a water bottle and the full uniform'],
+  ['No se permiten taches metálicos','No metal cleats allowed']]],
+ [['Se pueden definir después','Can be defined later'],[
+  ['Hora del cierre y entrega de certificados (día 4)','Closing ceremony and certificates time (day 4)'],
+  ['Enlace de las fotos del camp (correo 4)','Camp photos link (email 4)'],
+  ['Próximo camp: fecha e información (correo 4)','Next camp: date and information (email 4)']]]
+];
+
 /* ---------- pintar ---------- */
 function T(k){return UI[LANG][k]}
 function i(){return LANG==='es'?0:1}
 function pintarFijos(){document.getElementById('fijos').innerHTML=FIJOS.map(function(f){return '<div class="fijo"><small>'+esc(f[0][i()])+'</small>'+esc(f[1][i()])+'</div>'}).join('')}
-function pintarCampos(){
-  document.getElementById('campos').innerHTML=CAMPOS.map(function(c){
-    var ls=c[2]?['en','es']:['en'];
-    var vacio=ls.some(function(l){return !valor(c[0],l).trim()});
-    return '<div class="campo '+c[1]+(vacio?' vacio':'')+'" data-campo="'+c[0]+'"><label>'+esc(c[3][i()])+(c[1]==='verano'?' <em>· '+T('confirmar')+'</em>':'')+'</label>'
-      +ls.map(function(l){var com='data-id="'+c[0]+'" data-l="'+l+'" placeholder="'+(c[2]?(l==='en'?T('en'):T('esl')):'')+'" aria-label="'+esc(c[3][i()])+(c[2]?' ('+l+')':'')+'"';return c[2]?'<textarea rows="2" '+com+'>'+esc(valor(c[0],l))+'</textarea>':'<input type="text" '+com+' value="'+esc(valor(c[0],l))+'">'}).join('')+'</div>'}).join('');
-  contar()}
-function contar(){
-  var n=0;CAMPOS.forEach(function(c){if(c[0]==='change'||c[0]==='item')return;(c[2]?['en','es']:['en']).forEach(function(l){if(!valor(c[0],l).trim())n++})});
-  var el=document.getElementById('falta');el.textContent=n?T('falta_n').replace('{n}',n):T('falta_0');el.className='falta'+(n?'':' ok')}
+function pintarPendientes(){document.getElementById('pendientes').innerHTML='<h3>'+(LANG==='es'?'Pendientes por confirmar antes de enviar':'To confirm before sending')+'</h3>'
+  +PEND.map(function(g){return '<h4>'+esc(g[0][i()])+'</h4><ul>'+g[1].map(function(x){return '<li>'+esc(x[i()])+'</li>'}).join('')+'</ul>'}).join('')}
 function pintarCal(){
   var filas=[];
   WA.filter(function(m){return !m.extra}).forEach(function(m,n){filas.push({o:n,f:m.fecha[i()]+' · '+m.hora,c:'wa',t:m.t[i()],a:m.id,k:orden(m.fecha[1],m.hora)})});
@@ -361,21 +356,11 @@ function pintarEM(){
       +'<iframe title="'+esc(c.t[i()])+'" data-prev="'+c.id+'" loading="lazy"></iframe><div class="acc"><button type="button" class="b sec" data-em="asunto" data-id="'+c.id+'">'+T('c_asunto')+'</button><button type="button" class="b sec" data-em="pre" data-id="'+c.id+'">'+T('c_pre')+'</button><button type="button" class="b" data-em="html" data-id="'+c.id+'">'+T('c_html')+'</button><button type="button" class="b rosa" data-em="bajar" data-id="'+c.id+'">'+T('d_html')+'</button></div></article>'}).join('');
   previas()}
 function previas(){EM.forEach(function(c){var f=document.querySelector('[data-prev="'+c.id+'"]');if(f)f.srcdoc=correoHTML(c,false)})}
-function repintarTextos(){document.querySelectorAll('.burbuja').forEach(function(b){var m=WA.filter(function(x){return x.id===b.dataset.m})[0];b.innerHTML=burbuja(m[b.dataset.l],b.dataset.l)});previas();contar()}
 function idioma(l){
-  LANG=l;document.documentElement.lang=l;try{localStorage.setItem('imcf-log-lang',l)}catch(e){}
+  LANG=l;document.documentElement.lang=l;try{localStorage.setItem('imcf-log-lang',l);localStorage.removeItem('imcf-log-datos')}catch(e){}
   document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T(e.getAttribute('data-t'))});
   document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
-  pintarFijos();pintarCampos();pintarCal();pintarWA();pintarEM()}
-
-/* ---------- guardar y compartir ---------- */
-function guardar(){try{localStorage.setItem('imcf-log-datos',JSON.stringify(V))}catch(e){}}
-function codificar(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function decodificar(s){return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))))}
-var VALIDAS={};CAMPOS.forEach(function(c){(c[2]?['en','es']:['en']).forEach(function(l){VALIDAS[clave(c,l)]=1})});
-function limpio(o){var r={};Object.keys(o||{}).forEach(function(k){if(VALIDAS[k]&&typeof o[k]==='string')r[k]=o[k].slice(0,600)});if(r.wa_link&&!/^https:\/\//i.test(r.wa_link))r.wa_link='';if(r.photos&&!/^https:\/\//i.test(r.photos))r.photos='';return r}
-try{V=limpio(JSON.parse(localStorage.getItem('imcf-log-datos')||'{}'))}catch(e){V={}}
-var m=/^#d=([\w-]+)$/.exec(location.hash);if(m){try{V=limpio(decodificar(m[1]));guardar()}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
+  pintarFijos();pintarPendientes();pintarCal();pintarWA();pintarEM()}
 
 var tt=null;
 function aviso(t){var e=document.getElementById('toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},3200)}
@@ -383,14 +368,9 @@ function copiar(t,msg){
   function viejo(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();aviso(msg||T('copiado'))}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){aviso(msg||T('copiado'))},viejo);else viejo()}
 
-document.addEventListener('input',function(ev){var x=ev.target;if(!x.dataset||!x.dataset.id)return;
-  var c=CAMPOS.filter(function(y){return y[0]===x.dataset.id})[0];V[clave(c,x.dataset.l)]=x.value;guardar();
-  var caja=x.closest('.campo');caja.classList.toggle('vacio',(c[2]?['en','es']:['en']).some(function(l){return !valor(c[0],l).trim()}));repintarTextos()});
 document.addEventListener('click',function(ev){
   var b=ev.target.closest&&ev.target.closest('button');if(!b)return;
   if(b.dataset.lang){idioma(b.dataset.lang);return}
-  if(b.id==='compartir'){copiar(location.origin+location.pathname+'#d='+codificar(V),T('enlace_ok'));return}
-  if(b.id==='limpiar'){if(confirm(T('borrar_conf'))){V={};guardar();pintarCampos();repintarTextos()}return}
   if(b.dataset.copiar){var w=WA.filter(function(x){return x.id===b.dataset.copiar})[0],ls=b.dataset.l==='dos'?['en','es']:[b.dataset.l];
     var t=ls.map(function(l){return texto(w[l],l)}).join('\n\n———\n\n'),n=ls.reduce(function(s,l){return s+vacios(w[l],l)},0);
     copiar(t,n?T('copiado_falta').replace('{n}',n):'');return}
