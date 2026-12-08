@@ -139,7 +139,7 @@
     });
     pintarDatos();
     var pend = FILAS.filter(function (f) { return f.estado === 'pendiente' && !esDato(f); }), por = {};
-    var datos = {}; FILAS.filter(esDato).forEach(function (f) { datos[f.texto_id] = 1; });
+    var datos = {}; FILAS.filter(esDato).forEach(function (f) { if (d.querySelector('#pendientes li[data-p="' + f.texto_id + '"]')) datos[f.texto_id] = 1; });
     var nd = Object.keys(datos).length, td = d.querySelectorAll('#pendientes li[data-p]').length;
     pend.forEach(function (f) { por[f.texto_id] = (por[f.texto_id] || 0) + 1; });
     d.getElementById('rv-bar').innerHTML = '<b>' + L('Modo revisión · ', 'Review mode · ') + (pend.length ? pend.length + L(pend.length === 1 ? ' sugerencia pendiente' : ' sugerencias pendientes', pend.length === 1 ? ' pending suggestion' : ' pending suggestions') : L('sin sugerencias pendientes', 'no pending suggestions')) + '</b>' +

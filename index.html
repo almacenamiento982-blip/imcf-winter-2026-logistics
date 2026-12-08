@@ -162,25 +162,33 @@ var FIJOS=[
  [['Sede','Venue'],[VENUE,VENUE]],
  [['Edades','Ages'],['Niños y niñas de 6 a 16 · jugadores de campo y porteros','Boys and girls 6–16 · field players and goalkeepers']],
  [['Recogida de uniformes','Uniform pickup'],['Sábado 26 de diciembre, 10:00 a. m. a 12:00 p. m., en la sede','Saturday, December 26, 10:00 AM to 12:00 PM, at the venue']],
- [['Incluye','Included'],['Uniforme adidas (camiseta, short, medias y bolso), hoodie, gorra, certificado, agua y fruta en las pausas','adidas uniform (jersey, shorts, socks, sack pack), hoodie, hat, certificate, water and fruit at breaks']]
+ [['Incluye','Included'],['Uniforme adidas (camiseta, short, medias y bolso), hoodie, gorra, certificado, agua y fruta en las pausas','adidas uniform (jersey, shorts, socks, sack pack), hoodie, hat, certificate, water and fruit at breaks']],
+ [['Check-in','Check-in'],['En la recogida de uniformes (obligatoria): se asigna el número de grupo por edad','At uniform pickup (mandatory): each player is assigned a group number by age']],
+ [['Llegada','Arrival'],['Domingo 8:00 a 8:15 a. m. · lunes a miércoles 8:15 a 8:30 a. m.','Sunday 8:00–8:15 AM · Monday to Wednesday 8:15–8:30 AM']],
+ [['Ceremonias','Ceremonies'],['Apertura: domingo 8:45 a. m. · Premios y cierre: miércoles 11:45 a. m. (padres desde las 11:30)','Opening: Sunday 8:45 AM · Awards and closing: Wednesday 11:45 AM (parents from 11:30)']],
+ [['Entrada y salida','Drop-off and pick-up'],['En la puerta de acceso del centro de entrenamiento. Los padres solo entran domingo y miércoles (ceremonias); parqueo del centro','At the training center access gate. Parents enter only on Sunday and Wednesday (ceremonies); training center parking']],
+ [['Qué traer','What to bring'],['Tacos, canilleras, botella de agua recargable, snack sin maní, uniforme completo; guantes si es portero. Sin taches metálicos','Cleats, shin guards, refillable water bottle, peanut-free snack, full uniform; gloves for goalkeepers. No metal cleats']]
 ];
 /* id, tipo ('verano' prellenado | 'blanco'), bilingüe, etiqueta [es,en], valor de verano [en, es] */
 var CAMPOS=[
  ['wa_link','blanco',false,['Enlace del grupo de WhatsApp (grupo nuevo de invierno)','WhatsApp group link (new winter group)']],
  ['contact','blanco',false,['Contacto del camp (nombre y teléfono)','Camp contact (name and phone)']],
- ['arrival','verano',false,['Hora de llegada','Arrival time'],['8:00 – 8:30 AM']],
- ['ceremony','verano',false,['Ceremonia de apertura (día 1)','Opening ceremony (day 1)'],['9:00 AM']],
+ ['arrival','verano',false,['Hora de llegada (domingo)','Arrival time (Sunday)'],['8:00 – 8:15 AM']],
+ ['arrival2','verano',false,['Hora de llegada (lunes a miércoles)','Arrival time (Monday to Wednesday)'],['8:15 – 8:30 AM']],
+ ['ceremony','verano',false,['Ceremonia de apertura (día 1)','Opening ceremony (day 1)'],['8:45 AM']],
  ['dismissal','verano',false,['Hora de salida','Pick-up time'],['12:30 PM']],
- ['bring','verano',true,['Qué debe traer el jugador','What players bring'],['A healthy snack for break times, a refillable water bottle (hydration stations will be available) and the full camp uniform kit.','Un snack saludable para los descansos, una botella de agua recargable (habrá puntos de hidratación) y el uniforme completo del camp.']],
+ ['bring','verano',true,['Qué debe traer el jugador','What players bring'],['A healthy snack for break times (no peanuts or peanut butter), a refillable water bottle (hydration stations will be available) and the full camp uniform kit.','Un snack saludable para los descansos (sin maní ni mantequilla de maní), una botella de agua recargable (habrá puntos de hidratación) y el uniforme completo del camp.']],
  ['cleats','verano',true,['Calzado permitido','Footwear rule'],['No metal cleats are allowed.','No se permiten taches metálicos.']],
- ['gear','blanco',true,['Canilleras y otro equipo','Shin guards and other gear']],
- ['parking','blanco',true,['Entrada y parqueo','Entrance and parking']],
- ['authorization','blanco',true,['Quién puede recoger al niño','Who can pick up the child']],
- ['exchange','blanco',true,['Cambio de talla del uniforme','Uniform size exchange']],
- ['weather','blanco',true,['Plan por lluvia o rayos','Rain or lightning plan']],
+ ['gear','verano',true,['Canilleras y otro equipo','Shin guards and other gear'],['Cleats and shin guards are required. Goalkeepers, please bring your gloves.','Son obligatorios los tacos y las canilleras. Los porteros deben traer sus guantes.']],
+ ['parking','verano',true,['Entrada y parqueo','Entrance and parking'],['Drop-off and pick-up are at the training center access gate. Parents may enter the facility only on Sunday and Wednesday for the opening and closing ceremonies; please use the training center parking lot.','Los niños se dejan y se recogen en la puerta de acceso del centro de entrenamiento. Los padres solo pueden entrar el domingo y el miércoles, para las ceremonias de apertura y cierre; usen el parqueadero del centro de entrenamiento.']],
+ ['authorization','verano',true,['Quién puede recoger al niño','Who can pick up the child'],['For safety, players are only released to their parent or guardian.','Por seguridad, los jugadores solo se entregan a su padre, madre o representante.']],
+ ['exchange','verano',true,['Cambio de talla del uniforme','Uniform size exchange'],['If the size you receive does not match the one requested at registration, we will exchange it right there at pickup.','Si la talla que reciben no corresponde a la pedida en el registro, se cambia en ese mismo momento.']],
+ ['weather','verano',true,['Plan por lluvia o rayos','Rain or lightning plan'],['If there is a lightning alert, players are taken to a safe, sheltered area and training is paused until the alert ends.','Si hay alerta de rayos, los jugadores se resguardan en un lugar seguro y la práctica se suspende mientras dure la alerta.']],
  ['closing','verano',false,['Hora de la ceremonia de premios y cierre (día 4)','Awards and closing ceremony time (day 4)'],['11:45 AM']],
  ['closing_arrive','verano',false,['Llegada de los padres al cierre','Parents arrival for the closing'],['11:30 AM']],
- ['allergen','blanco',true,['Alimento que no se puede llevar','Food not allowed']],
+ ['allergen','verano',true,['Alimento que no se puede llevar','Food not allowed'],['peanuts or peanut butter','maní o mantequilla de maní']],
+ ['checkin','verano',true,['Check-in','Check-in'],['Uniform pickup is mandatory: it is also the camp check-in, where each player is assigned a group number by age.','La recogida de uniformes es obligatoria: también es el check-in del camp, donde a cada jugador se le asigna un número de grupo según su edad.']],
+ ['group','verano',true,['Grupo el día 1','Group on day 1'],['Players go directly to their assigned group.','Los jugadores van directo a su grupo asignado.']],
  ['photos','blanco',false,['Enlace de las fotos del camp','Camp photos link']],
  ['next','blanco',true,['Próximo camp (fecha e información)','Next camp (date and info)']],
  ['change','blanco',true,['Aviso de cambio: qué cambia (se llena al usarlo)','Change notice: what changes (fill when used)']],
@@ -188,47 +196,50 @@ var CAMPOS=[
 ];
 var LAB={};CAMPOS.forEach(function(c){LAB[c[0]]=c[3]});
 
-/* Solo lo que se usó en el verano va prellenado; lo demás queda entre corchetes en los textos. */
+/* 'verano' = dato ya confirmado (verano o Eduardo 07-12); 'blanco' = falta y sale entre corchetes en los textos. */
 function valor(id,l){var c=CAMPOS.filter(function(x){return x[0]===id})[0];if(c[1]!=='verano')return '';return c[2]?c[4][l==='es'?1:0]:c[4][0]}
 
 /* ---------- WhatsApp ---------- */
 var WA=[
  {id:'w01',fecha:['lun 14 dic','Mon, Dec 14'],hora:'10:00 AM',t:['Bienvenida al grupo','Welcome to the group'],
-  en:'👋 *Welcome to the Inter Miami CF Winter Camp 2026 group!*\n\nWe are excited to have your player with us.\n\n📅 December 27–30 · 8:30 AM – 12:30 PM\n📍 '+VENUE+'\n👕 *Uniform pickup:* Saturday, December 26, 10:00 AM – 12:00 PM, at the venue\n\nIn this group we will share announcements, reminders and daily updates. Please keep it for camp information only.\n\nCamp contact: {contact}\n\n⚽ See you soon!',
-  es:'👋 *¡Bienvenidos al grupo del Inter Miami CF Winter Camp 2026!*\n\nNos alegra mucho tener a su jugador con nosotros.\n\n📅 27 al 30 de diciembre · 8:30 a. m. – 12:30 p. m.\n📍 '+VENUE+'\n👕 *Recogida de uniformes:* sábado 26 de diciembre, 10:00 a. m. – 12:00 p. m., en la sede\n\nEn este grupo compartiremos avisos, recordatorios y novedades de cada día. Por favor úsenlo solo para información del camp.\n\nContacto del camp: {contact}\n\n⚽ ¡Nos vemos pronto!'},
+  en:'👋 *Welcome to the Inter Miami CF Winter Camp 2026 group!*\n\nWe are excited to have your player with us.\n\n📅 December 27–30 · 8:30 AM – 12:30 PM\n📍 '+VENUE+'\n👕 *Uniform pickup:* Saturday, December 26, 10:00 AM – 12:00 PM, at the venue\n✅ {checkin}\n\nIn this group we will share announcements, reminders and daily updates. Please keep it for camp information only.\n\nCamp contact: {contact}\n\n⚽ See you soon!',
+  es:'👋 *¡Bienvenidos al grupo del Inter Miami CF Winter Camp 2026!*\n\nNos alegra mucho tener a su jugador con nosotros.\n\n📅 27 al 30 de diciembre · 8:30 a. m. – 12:30 p. m.\n📍 '+VENUE+'\n👕 *Recogida de uniformes:* sábado 26 de diciembre, 10:00 a. m. – 12:00 p. m., en la sede\n✅ {checkin}\n\nEn este grupo compartiremos avisos, recordatorios y novedades de cada día. Por favor úsenlo solo para información del camp.\n\nContacto del camp: {contact}\n\n⚽ ¡Nos vemos pronto!'},
  {id:'w02',fecha:['lun 21 dic','Mon, Dec 21'],hora:'10:00 AM',t:['Falta una semana','One week to go'],
-  en:'⏳ *One week to go!*\n\n👕 Uniform pickup: *this Saturday, December 26*, 10:00 AM – 12:00 PM\n📅 Camp starts *Sunday, December 27*\n🕗 Arrival: {arrival}\n\n🎒 *What to bring:* {bring}\n👟 {cleats}\n🛡️ {gear}\n\n🚗 Entrance and parking: {parking}',
-  es:'⏳ *¡Falta una semana!*\n\n👕 Recogida de uniformes: *este sábado 26 de diciembre*, 10:00 a. m. – 12:00 p. m.\n📅 El camp empieza el *domingo 27 de diciembre*\n🕗 Llegada: {arrival}\n\n🎒 *Qué traer:* {bring}\n👟 {cleats}\n🛡️ {gear}\n\n🚗 Entrada y parqueo: {parking}'},
+  en:'⏳ *One week to go!*\n\n👕 Uniform pickup: *this Saturday, December 26*, 10:00 AM – 12:00 PM\n✅ {checkin}\n📅 Camp starts *Sunday, December 27*\n🕗 Arrival: Sunday {arrival} · Monday to Wednesday {arrival2}\n\n🎒 *What to bring:* {bring}\n🛡️ {gear}\n👟 {cleats}\n\n🚗 {parking}',
+  es:'⏳ *¡Falta una semana!*\n\n👕 Recogida de uniformes: *este sábado 26 de diciembre*, 10:00 a. m. – 12:00 p. m.\n✅ {checkin}\n📅 El camp empieza el *domingo 27 de diciembre*\n🕗 Llegada: domingo {arrival} · lunes a miércoles {arrival2}\n\n🎒 *Qué traer:* {bring}\n🛡️ {gear}\n👟 {cleats}\n\n🚗 {parking}'},
+ {id:'w15',fecha:['lun 21 dic','Mon, Dec 21'],hora:'6:00 PM',t:['Snacks sin maní','Peanut-free snacks'],
+  en:'Hi families,\n\nWe kindly ask that no snacks containing {allergen} be brought to camp, as some of our campers have severe allergies. This precaution is very important to help us provide a safe environment for everyone.\n\nWe greatly appreciate your understanding and cooperation. Thank you for helping us keep all of our campers safe!\n\nInter Miami CF Camps Team',
+  es:'Hola, familias:\n\nLes pedimos no traer al camp snacks que contengan {allergen}, porque algunos jugadores tienen alergias severas. Esta precaución es muy importante para que el ambiente sea seguro para todos.\n\n¡Gracias por su comprensión y por ayudarnos a cuidar a todos los jugadores!\n\nEquipo Inter Miami CF Camps'},
  {id:'w03',fecha:['jue 24 dic','Thu, Dec 24'],hora:'10:00 AM',t:['Felices fiestas y recordatorio de uniformes','Happy holidays and uniform reminder'],
-  en:'🎄 *Happy Holidays from Inter Miami CF Camps!*\n\nA quick reminder: uniform pickup is *this Saturday, December 26*, from 10:00 AM to 12:00 PM at the Florida Blue Training Center.\n\n📍 '+MAPA+'\n\nStop by anytime within those hours. 🩷🖤',
-  es:'🎄 *¡Felices fiestas de parte de Inter Miami CF Camps!*\n\nUn recordatorio: la recogida de uniformes es *este sábado 26 de diciembre*, de 10:00 a. m. a 12:00 p. m., en el Florida Blue Training Center.\n\n📍 '+MAPA+'\n\nPueden pasar a cualquier hora dentro de ese horario. 🩷🖤'},
+  en:'🎄 *Happy Holidays from Inter Miami CF Camps!*\n\nA quick reminder: uniform pickup is *this Saturday, December 26*, from 10:00 AM to 12:00 PM at the Florida Blue Training Center.\n\n✅ {checkin}\n\n📍 '+MAPA+'\n\nStop by anytime within those hours. 🩷🖤',
+  es:'🎄 *¡Felices fiestas de parte de Inter Miami CF Camps!*\n\nUn recordatorio: la recogida de uniformes es *este sábado 26 de diciembre*, de 10:00 a. m. a 12:00 p. m., en el Florida Blue Training Center.\n\n✅ {checkin}\n\n📍 '+MAPA+'\n\nPueden pasar a cualquier hora dentro de ese horario. 🩷🖤'},
  {id:'w04',fecha:['sáb 26 dic','Sat, Dec 26'],hora:'8:30 AM',t:['Hoy se recogen los uniformes','Uniform pickup is today'],
-  en:'Hi Parents,\n\nJust a quick reminder about uniform pickup for the *Inter Miami CF Winter Camp*.\n\n*Uniform Pickup*\n📅 Date: Saturday, December 26\n⏰ Time: 10:00 AM – 12:00 PM\n📍 Location: '+VENUE+'\n\nPlease stop by during this time to pick up your child’s camp uniform and gear.\n\n🚗 Entrance and parking: {parking}\n🔁 Size exchange: {exchange}\n\nInter Miami CF Camps Team',
-  es:'Hola, familias:\n\nUn recordatorio sobre la recogida de uniformes del *Inter Miami CF Winter Camp*.\n\n*Recogida de uniformes*\n📅 Fecha: sábado 26 de diciembre\n⏰ Hora: 10:00 a. m. – 12:00 p. m.\n📍 Lugar: '+VENUE+'\n\nPasen en ese horario a recoger el uniforme y los implementos del jugador.\n\n🚗 Entrada y parqueo: {parking}\n🔁 Cambio de talla: {exchange}\n\nEquipo Inter Miami CF Camps'},
+  en:'Hi Parents,\n\nJust a quick reminder about uniform pickup for the *Inter Miami CF Winter Camp*.\n\n*Uniform Pickup*\n📅 Date: Saturday, December 26\n⏰ Time: 10:00 AM – 12:00 PM\n📍 Location: '+VENUE+'\n\nPlease stop by during this time to pick up your child’s camp uniform and gear.\n\n✅ {checkin}\n🔁 Size exchange: {exchange}\n🚗 {parking}\n\nInter Miami CF Camps Team',
+  es:'Hola, familias:\n\nUn recordatorio sobre la recogida de uniformes del *Inter Miami CF Winter Camp*.\n\n*Recogida de uniformes*\n📅 Fecha: sábado 26 de diciembre\n⏰ Hora: 10:00 a. m. – 12:00 p. m.\n📍 Lugar: '+VENUE+'\n\nPasen en ese horario a recoger el uniforme y los implementos del jugador.\n\n✅ {checkin}\n🔁 Cambio de talla: {exchange}\n🚗 {parking}\n\nEquipo Inter Miami CF Camps'},
  {id:'w05',fecha:['sáb 26 dic','Sat, Dec 26'],hora:'6:00 PM',t:['Mañana empieza el camp','Camp starts tomorrow'],
-  en:'Hi Parents,\n\n*Important Information for tomorrow*\n\n⚽ Player Arrival: {arrival}\n\n🎉 Opening Ceremony: Around {ceremony}, parents will be invited onto the field to watch the opening ceremony.\n\nParents are welcome to stay for the ceremony but will be asked to leave once it concludes so camp activities can begin.\n\n*What Players Should Bring*\n• A healthy snack for break times\n• A refillable water bottle (hydration stations will be available)\n• Please arrive wearing the full camp uniform kit\n• {cleats}\n\n🕧 Pickup Time: {dismissal}\n📍 '+MAPA+'\n\nWe look forward to seeing everyone and kicking off a great week of camp!\n\nInter Miami CF Camps Team',
-  es:'Hola, familias:\n\n*Información importante para mañana*\n\n⚽ Llegada de los jugadores: {arrival}\n\n🎉 Ceremonia de apertura: alrededor de las {ceremony}. Los padres serán invitados a la cancha para verla.\n\nPueden quedarse durante la ceremonia; al terminar les pediremos retirarse para empezar las actividades.\n\n*Qué deben traer los jugadores*\n• Un snack saludable para los descansos\n• Una botella de agua recargable (habrá puntos de hidratación)\n• Llegar con el uniforme completo del camp puesto\n• {cleats}\n\n🕧 Hora de salida: {dismissal}\n📍 '+MAPA+'\n\n¡Los esperamos para empezar una gran semana!\n\nEquipo Inter Miami CF Camps'},
+  en:'Hi Parents,\n\n*Important Information for tomorrow*\n\n⚽ Player Arrival: {arrival}. {group}\n\n🎉 Opening Ceremony: Around {ceremony}, parents will be invited onto the field to watch the opening ceremony.\n\nParents are welcome to stay for the ceremony but will be asked to leave once it concludes so camp activities can begin.\n\n*What Players Should Bring*\n• A healthy snack for break times (no peanuts or peanut butter)\n• A refillable water bottle (hydration stations will be available)\n• Cleats and shin guards (goalkeepers: gloves)\n• Please arrive wearing the full camp uniform kit\n• {cleats}\n\n🕧 Pickup Time: {dismissal}\n🚗 {parking}\n📍 '+MAPA+'\n\nWe look forward to seeing everyone and kicking off a great week of camp!\n\nInter Miami CF Camps Team',
+  es:'Hola, familias:\n\n*Información importante para mañana*\n\n⚽ Llegada de los jugadores: {arrival}. {group}\n\n🎉 Ceremonia de apertura: alrededor de las {ceremony}. Los padres serán invitados a la cancha para verla.\n\nPueden quedarse durante la ceremonia; al terminar les pediremos retirarse para empezar las actividades.\n\n*Qué deben traer los jugadores*\n• Un snack saludable para los descansos (sin maní ni mantequilla de maní)\n• Una botella de agua recargable (habrá puntos de hidratación)\n• Tacos y canilleras (porteros: guantes)\n• Llegar con el uniforme completo del camp puesto\n• {cleats}\n\n🕧 Hora de salida: {dismissal}\n🚗 {parking}\n📍 '+MAPA+'\n\n¡Los esperamos para empezar una gran semana!\n\nEquipo Inter Miami CF Camps'},
  {id:'w06',fecha:['dom 27 dic · Día 1','Sun, Dec 27 · Day 1'],hora:'7:00 AM',t:['Día 1: buenos días','Day 1: good morning'],
-  en:'☀️ *Good morning! It’s DAY 1* 🩷🖤\n\n🕗 Arrival: {arrival}\n🎉 Opening ceremony: around {ceremony}\n🕧 Pick-up: {dismissal}\n\nDon’t forget: {bring}\n\n🚗 {parking}\n\nWe can’t wait to see you!',
-  es:'☀️ *¡Buenos días! Hoy es el DÍA 1* 🩷🖤\n\n🕗 Llegada: {arrival}\n🎉 Ceremonia de apertura: alrededor de las {ceremony}\n🕧 Salida: {dismissal}\n\nNo olviden: {bring}\n\n🚗 {parking}\n\n¡Los esperamos!'},
+  en:'☀️ *Good morning! It’s DAY 1* 🩷🖤\n\n🕗 Arrival: {arrival} · {group}\n🎉 Opening ceremony: around {ceremony}\n🕧 Pick-up: {dismissal}\n\nDon’t forget: {bring} {gear}\n\n🚗 {parking}\n\nWe can’t wait to see you!',
+  es:'☀️ *¡Buenos días! Hoy es el DÍA 1* 🩷🖤\n\n🕗 Llegada: {arrival} · {group}\n🎉 Ceremonia de apertura: alrededor de las {ceremony}\n🕧 Salida: {dismissal}\n\nNo olviden: {bring} {gear}\n\n🚗 {parking}\n\n¡Los esperamos!'},
  {id:'w07',fecha:['dom 27 dic · Día 1','Sun, Dec 27 · Day 1'],hora:'1:30 PM',t:['Resumen del día 1','Day 1 wrap-up'],nota:['Acompañar con 3 o 4 fotos del día.','Attach 3 or 4 photos of the day.'],
-  en:'🙌 *Day 1 complete!*\n\nThank you for joining us. Our players trained with the official Inter Miami CF coaches and had a great first day.\n\nTomorrow:\n🕗 Arrival: {arrival}\n🕧 Pick-up: {dismissal}\n🎒 {bring}\n\nRest well! ⚽',
-  es:'🙌 *¡Terminó el día 1!*\n\nGracias por acompañarnos. Los jugadores entrenaron con los entrenadores oficiales de Inter Miami CF y tuvieron un gran primer día.\n\nMañana:\n🕗 Llegada: {arrival}\n🕧 Salida: {dismissal}\n🎒 {bring}\n\n¡A descansar! ⚽'},
+  en:'🙌 *Day 1 complete!*\n\nThank you for joining us. Our players trained with the official Inter Miami CF coaches and had a great first day.\n\nTomorrow:\n🕗 Arrival: {arrival2}\n🕧 Pick-up: {dismissal}\n🎒 {bring}\n\nRest well! ⚽',
+  es:'🙌 *¡Terminó el día 1!*\n\nGracias por acompañarnos. Los jugadores entrenaron con los entrenadores oficiales de Inter Miami CF y tuvieron un gran primer día.\n\nMañana:\n🕗 Llegada: {arrival2}\n🕧 Salida: {dismissal}\n🎒 {bring}\n\n¡A descansar! ⚽'},
  {id:'w08',fecha:['lun 28 dic · Día 2','Mon, Dec 28 · Day 2'],hora:'7:00 AM',t:['Día 2: buenos días','Day 2: good morning'],
-  en:'☀️ *Good morning — DAY 2!*\n\n🕗 Arrival: {arrival}\n🕧 Pick-up: {dismissal}\n🎒 {bring}\n👤 Pick-up authorization: {authorization}\n\nSee you on the field! ⚽',
-  es:'☀️ *¡Buenos días, DÍA 2!*\n\n🕗 Llegada: {arrival}\n🕧 Salida: {dismissal}\n🎒 {bring}\n👤 Quién puede recoger: {authorization}\n\n¡Nos vemos en la cancha! ⚽'},
+  en:'☀️ *Good morning — DAY 2!*\n\n🕗 Arrival: {arrival2}\n🕧 Pick-up: {dismissal}\n🎒 {bring}\n👤 {authorization}\n\nSee you on the field! ⚽',
+  es:'☀️ *¡Buenos días, DÍA 2!*\n\n🕗 Llegada: {arrival2}\n🕧 Salida: {dismissal}\n🎒 {bring}\n👤 {authorization}\n\n¡Nos vemos en la cancha! ⚽'},
  {id:'w09',fecha:['lun 28 dic · Día 2','Mon, Dec 28 · Day 2'],hora:'1:30 PM',t:['Resumen del día 2','Day 2 wrap-up'],nota:['Acompañar con fotos del día.','Attach photos of the day.'],
-  en:'💪 *Day 2 done!*\n\nAnother great session today. Here are some moments from the field. 📸\n\nTomorrow, same schedule: arrival {arrival}, pick-up {dismissal}.',
-  es:'💪 *¡Listo el día 2!*\n\nOtra gran jornada. Les compartimos algunos momentos en la cancha. 📸\n\nMañana, mismo horario: llegada {arrival}, salida {dismissal}.'},
+  en:'💪 *Day 2 done!*\n\nAnother great session today. Here are some moments from the field. 📸\n\nTomorrow, same schedule: arrival {arrival2}, pick-up {dismissal}.',
+  es:'💪 *¡Listo el día 2!*\n\nOtra gran jornada. Les compartimos algunos momentos en la cancha. 📸\n\nMañana, mismo horario: llegada {arrival2}, salida {dismissal}.'},
  {id:'w10',fecha:['mar 29 dic · Día 3','Tue, Dec 29 · Day 3'],hora:'7:00 AM',t:['Día 3: buenos días','Day 3: good morning'],
-  en:'☀️ *Good morning — DAY 3!*\n\n🕗 Arrival: {arrival}\n🕧 Pick-up: {dismissal}\n🎒 {bring}\n\n💧 Keep hydrated and remember the water bottle.',
-  es:'☀️ *¡Buenos días, DÍA 3!*\n\n🕗 Llegada: {arrival}\n🕧 Salida: {dismissal}\n🎒 {bring}\n\n💧 No olviden la botella de agua: a mantenerse hidratados.'},
+  en:'☀️ *Good morning — DAY 3!*\n\n🕗 Arrival: {arrival2}\n🕧 Pick-up: {dismissal}\n🎒 {bring}\n\n💧 Keep hydrated and remember the water bottle.',
+  es:'☀️ *¡Buenos días, DÍA 3!*\n\n🕗 Llegada: {arrival2}\n🕧 Salida: {dismissal}\n🎒 {bring}\n\n💧 No olviden la botella de agua: a mantenerse hidratados.'},
  {id:'w11',fecha:['mar 29 dic · Día 3','Tue, Dec 29 · Day 3'],hora:'1:30 PM',t:['Resumen del día 3 y aviso del cierre','Day 3 wrap-up and closing notice'],nota:['Acompañar con fotos del día.','Attach photos of the day.'],
   en:'Hi Parents,\n\nAs we wrap up an amazing week of camp, we would like to invite all families to attend our *Awards & Closing Ceremony* tomorrow, Wednesday.\n\nParents are welcome to arrive at {closing_arrive}, with the ceremony beginning at {closing}.\n\nDuring the ceremony, we will recognize our campers’ efforts throughout the week, present participation certificates, and announce the *Camp Winner*. It will be a great opportunity to celebrate the players’ hard work, growth, and accomplishments.\n\nWe look forward to sharing this special moment with you and closing out a fantastic week together!\n\nInter Miami CF Camps Staff',
   es:'Hola, familias:\n\nAl cerrar una gran semana de camp, queremos invitar a todas las familias a nuestra *ceremonia de premios y cierre* mañana miércoles.\n\nLos padres pueden llegar a las {closing_arrive}; la ceremonia empieza a las {closing}.\n\nReconoceremos el esfuerzo de los jugadores durante la semana, entregaremos los certificados de participación y anunciaremos al *Camp Winner*. Será una gran oportunidad para celebrar su trabajo, crecimiento y logros.\n\n¡Esperamos compartir con ustedes este momento especial!\n\nEquipo Inter Miami CF Camps'},
  {id:'w12',fecha:['mié 30 dic · Día 4','Wed, Dec 30 · Day 4'],hora:'7:00 AM',t:['Último día','Last day'],
-  en:'🏆 *It’s the LAST DAY!*\n\n⚽ Player Arrival: {arrival}\n🏅 Awards & Closing Ceremony: {closing} (parents welcome from {closing_arrive})\n🕧 Pickup Time: {dismissal}\n🎒 {bring}\n\nParents, don’t miss it! 📸',
-  es:'🏆 *¡Llegó el ÚLTIMO DÍA!*\n\n⚽ Llegada: {arrival}\n🏅 Ceremonia de premios y cierre: {closing} (padres desde las {closing_arrive})\n🕧 Salida: {dismissal}\n🎒 {bring}\n\nPapás, ¡no se lo pierdan! 📸'},
+  en:'🏆 *It’s the LAST DAY!*\n\n⚽ Player Arrival: {arrival2}\n🏅 Awards & Closing Ceremony: {closing} (parents welcome from {closing_arrive})\n🕧 Pickup Time: {dismissal}\n🎒 {bring}\n\nParents, don’t miss it! 📸',
+  es:'🏆 *¡Llegó el ÚLTIMO DÍA!*\n\n⚽ Llegada: {arrival2}\n🏅 Ceremonia de premios y cierre: {closing} (padres desde las {closing_arrive})\n🕧 Salida: {dismissal}\n🎒 {bring}\n\nPapás, ¡no se lo pierdan! 📸'},
  {id:'w13',fecha:['mié 30 dic · Día 4','Wed, Dec 30 · Day 4'],hora:'3:00 PM',t:['Gracias','Thank you'],
   en:'Dear Inter Miami CF Camps *FAMILIA*,\n\nIt was our pleasure to have you at our Official Inter Miami CF Winter Camp ⚽\n\nThank you for sharing this week with us. We will post the photos here soon.\n\nHappy New Year! 🎉🩷🖤\n\nInter Miami CF Camps Team',
   es:'Querida *FAMILIA* Inter Miami CF Camps:\n\nFue un placer tenerlos en nuestro Winter Camp oficial de Inter Miami CF ⚽\n\nGracias por compartir esta semana con nosotros. Pronto publicaremos aquí las fotos.\n\n¡Feliz Año Nuevo! 🎉🩷🖤\n\nEquipo Inter Miami CF Camps'},
@@ -236,11 +247,8 @@ var WA=[
   en:'📸 *The camp photos are ready!*\n{photos}\n\nAs a valued member of our *Pink Familia* 🏅, we hope to see you again.\n\n⚽ *Next camp:* {next}\n\nSee you soon!',
   es:'📸 *¡Ya están las fotos del camp!*\n{photos}\n\nComo parte de nuestra *Pink Familia* 🏅, esperamos verlos de nuevo.\n\n⚽ *Próximo camp:* {next}\n\n¡Nos vemos pronto!'},
  {id:'x1',extra:true,t:['Lluvia o rayos','Rain or lightning'],
-  en:'⛈️ *Weather update*\n\n{weather}\n\nPlayers are safe with our staff. We will post any change here.',
-  es:'⛈️ *Aviso por el clima*\n\n{weather}\n\nLos jugadores están seguros con nuestro equipo. Cualquier cambio lo avisamos por aquí.'},
- {id:'x0',extra:true,t:['Aviso de alergia (solo si aplica)','Allergy notice (only if needed)'],
-  en:'Hi families,\n\nWe kindly ask that no snacks containing {allergen} be brought to camp, as we have a child with a severe allergy. This precaution is very important to help us provide a safe environment for everyone.\n\nWe greatly appreciate your understanding and cooperation. Thank you for helping us keep all of our campers safe!',
-  es:'Hola, familias:\n\nLes pedimos no traer al camp snacks que contengan {allergen}, porque tenemos un niño con una alergia severa. Esta precaución es muy importante para que el ambiente sea seguro para todos.\n\n¡Gracias por su comprensión y por ayudarnos a cuidar a todos los jugadores!'},
+  en:'⛈️ *Weather update*\n\nThere is a lightning alert at the training center. Players have been taken to a safe, sheltered area and training is paused until the alert ends.\n\nPlayers are safe with our staff. We will post any change here.',
+  es:'⛈️ *Aviso por el clima*\n\nHay alerta de rayos en el centro de entrenamiento. Los jugadores están resguardados en un lugar seguro y la práctica está suspendida mientras dure la alerta.\n\nLos jugadores están seguros con nuestro equipo. Cualquier cambio lo avisamos por aquí.'},
  {id:'x2',extra:true,t:['Cambio de horario o de cancha','Time or field change'],
   en:'📢 *Important update*\n\n{change}\n\nPlease read it carefully. Thank you for your understanding!',
   es:'📢 *Aviso importante*\n\n{change}\n\nPor favor léanlo con atención. ¡Gracias por su comprensión!'},
@@ -266,25 +274,25 @@ var EM=[
  {id:'e1',fecha:['lun 14 dic','Mon, Dec 14'],t:['1 · Bienvenida, uniformes y grupo de WhatsApp','1 · Welcome, uniforms and WhatsApp group'],img:'acc_w25_246.jpg',
   asunto:'Welcome to the Inter Miami CF Winter Camp: uniforms and WhatsApp group',pre:'Uniform pickup is Saturday, December 26. Join our WhatsApp group.',
   cuerpo:function(){return p('Hi Parents,')+p('We are excited to welcome your player to the <b>Inter Miami CF Winter Camp 2026</b>!')+caja(CAMPBOX)
-   +h2('Before camp','Uniform pickup')+p('Please collect your player’s camp uniform and gear during the pickup window. Stop by anytime within those hours.')+caja(PICK)+boton('Get directions',MAPA)
+   +h2('Before camp','Uniform pickup')+p('Please collect your player’s camp uniform and gear during the pickup window. Stop by anytime within those hours.')+caja(PICK)+p('<b>{checkin}</b>')+boton('Get directions',MAPA)
    +p('Uniform size exchange: {exchange}')
    +h2('Stay connected','Join our WhatsApp group')+p('We will share announcements, reminders and daily updates there during the week.')+boton('Join our WhatsApp group','{wa_link}')
    +p('Also included: official adidas Inter Miami CF Camp uniform (jersey, shorts, socks and sack pack), hoodie, hat and camp certificate.')+p('We look forward to seeing you!<br>Inter Miami CF Camps Team')},
-  es:'¡Bienvenidos al Inter Miami CF Winter Camp! Es del domingo 27 al miércoles 30 de diciembre, de 8:30 a. m. a 12:30 p. m. Los uniformes se recogen el <b>sábado 26, de 10:00 a. m. a 12:00 p. m.</b>, en el Florida Blue Training Center. Cambio de talla: {exchange} Únanse al grupo de WhatsApp: {wa_link}'},
+  es:'¡Bienvenidos al Inter Miami CF Winter Camp! Es del domingo 27 al miércoles 30 de diciembre, de 8:30 a. m. a 12:30 p. m. Los uniformes se recogen el <b>sábado 26, de 10:00 a. m. a 12:00 p. m.</b>, en el Florida Blue Training Center. {checkin} Cambio de talla: {exchange} Únanse al grupo de WhatsApp: {wa_link}'},
  {id:'e2',fecha:['lun 21 dic','Mon, Dec 21'],t:['2 · Todo lo que hay que saber','2 · Everything you need to know'],img:'acc_s26_106.jpg',
   asunto:'Everything you need to know for Sunday, December 27',pre:'Arrival, schedule, what to bring and pick-up.',
   cuerpo:function(){return p('Hi Parents,')+p('Camp is almost here. This is everything you need for the week.')+caja(CAMPBOX)
-   +h2('Day 1 · Sunday, December 27','Arrival and opening ceremony')+lista(['Arrival: {arrival}','Opening ceremony: around {ceremony}. Parents are warmly invited; after the ceremony we kindly ask parents to leave so activities can begin.','Pick-up: {dismissal}'])
+   +h2('Day 1 · Sunday, December 27','Arrival and opening ceremony')+lista(['Arrival: {arrival}. {group}','Opening ceremony: around {ceremony}. Parents are warmly invited; after the ceremony we kindly ask parents to leave so activities can begin.','Pick-up: {dismissal}','Monday to Wednesday: arrival {arrival2}, pick-up {dismissal}'])
    +h2('Day 4 · Wednesday, December 30','Awards and closing ceremony')+lista(['Parents are welcome to arrive at {closing_arrive}; the ceremony begins at {closing}.','Participation certificates and the Camp Winner announcement.'])
    +h2('Every day','What players bring')+lista(['{bring}','{cleats}','{gear}'])
-   +h2('Getting there','Entrance, parking and pick-up')+lista(['Entrance and parking: {parking}','Who can pick up: {authorization}','Rain or lightning: {weather}','Camp contact: {contact}'])
+   +h2('Getting there','Entrance, parking and pick-up')+lista(['{parking}','{authorization}','{weather}','Camp contact: {contact}'])
    +boton('Get directions',MAPA)+boton('Join our WhatsApp group','{wa_link}')+p('See you soon!<br>Inter Miami CF Camps Team')},
-  es:'Domingo 27: llegada {arrival}, ceremonia de apertura alrededor de las {ceremony} y salida {dismissal}. Miércoles 30: ceremonia de premios y cierre a las {closing} (padres desde las {closing_arrive}). Traer: {bring} {cleats} {gear} Entrada y parqueo: {parking}. Quién puede recoger: {authorization}. Lluvia o rayos: {weather}. Contacto: {contact}. Grupo de WhatsApp: {wa_link}'},
+  es:'Domingo 27: llegada {arrival} ({group}), ceremonia de apertura alrededor de las {ceremony} y salida {dismissal}. Lunes a miércoles: llegada {arrival2}. Miércoles 30: ceremonia de premios y cierre a las {closing} (padres desde las {closing_arrive}). Traer: {bring} {cleats} {gear} {parking} {authorization} {weather} Contacto: {contact}. Grupo de WhatsApp: {wa_link}'},
  {id:'e3',fecha:['mié 23 dic','Wed, Dec 23'],t:['3 · Recordatorio: uniformes este sábado','3 · Reminder: uniforms this Saturday'],img:'acc_s26_087.jpg',
   asunto:'Reminder: uniform pickup this Saturday, December 26',pre:'10 AM to 12 PM at the Florida Blue Training Center. Camp starts Sunday.',
   cuerpo:function(){return p('Hi Parents,')+p('A quick reminder before the holidays: <b>uniform pickup is this Saturday</b>, and camp starts the next day.')+caja(PICK)+boton('Get directions',MAPA)
-   +lista(['Sunday, December 27 · arrival {arrival}','Please arrive wearing the full camp uniform kit','{bring}'])+boton('Join our WhatsApp group','{wa_link}')+p('Happy Holidays!<br>Inter Miami CF Camps Team')},
-  es:'Recordatorio: los uniformes se recogen <b>este sábado 26, de 10:00 a. m. a 12:00 p. m.</b>, en la sede. El domingo 27 la llegada es {arrival}, con el uniforme del camp. Traer: {bring} ¡Felices fiestas! Grupo de WhatsApp: {wa_link}'},
+   +lista(['{checkin}','Sunday, December 27 · arrival {arrival}','Please arrive wearing the full camp uniform kit','{bring}'])+boton('Join our WhatsApp group','{wa_link}')+p('Happy Holidays!<br>Inter Miami CF Camps Team')},
+  es:'Recordatorio: los uniformes se recogen <b>este sábado 26, de 10:00 a. m. a 12:00 p. m.</b>, en la sede. {checkin} El domingo 27 la llegada es {arrival}, con el uniforme del camp. Traer: {bring} ¡Felices fiestas! Grupo de WhatsApp: {wa_link}'},
  {id:'e4',fecha:['lun 4 ene','Mon, Jan 4'],t:['4 · Gracias, fotos y próximo camp','4 · Thank you, photos and next camp'],img:'acc_s26_132.jpg',
   asunto:'Thank you for being part of the Inter Miami CF Winter Camp',pre:'Camp photos and what comes next.',
   cuerpo:function(){return p('Hi Parents,')+p('Thank you for trusting us with your player during the <b>Inter Miami CF Winter Camp 2026</b>. It was a great week of soccer.')
@@ -329,20 +337,7 @@ function correoHTML(c,envio){
 var PEND=[
  [['Datos que faltan para enviar los correos','Missing details needed to send the emails'],[
   ['Enlace del grupo de WhatsApp (grupo nuevo de invierno)','WhatsApp group link (new winter group)','p_wa_link'],
-  ['Contacto del camp: nombre y teléfono','Camp contact: name and phone','p_contact'],
-  ['Entrada y parqueo','Entrance and parking','p_parking'],
-  ['Quién puede recoger a los niños','Who can pick up the children','p_pickup'],
-  ['Cambio de talla del uniforme','Uniform size exchange','p_exchange'],
-  ['Canilleras y otro equipo','Shin guards and other gear','p_gear'],
-  ['Plan por lluvia o rayos','Rain or lightning plan','p_weather'],
-  ['Si hay niños con alergias (en el verano se pidió no llevar maní)','Any children with allergies (in summer we asked families not to bring peanuts)','p_allergy']]],
- [['Confirmar si va igual que en el camp de verano','Confirm whether it stays as in the summer camp'],[
-  ['Llegada de 8:00 a 8:30 a. m. (en el NU Stadium fue de 8:00 a 8:15)','Arrival from 8:00 to 8:30 AM (at NU Stadium it was 8:00 to 8:15)','p_arrival'],
-  ['Ceremonia de apertura a las 9:00 a. m. del día 1','Opening ceremony at 9:00 AM on day 1','p_ceremony'],
-  ['Salida a las 12:30 p. m.','Pick-up at 12:30 PM','p_dismissal'],
-  ['Traer snack saludable, botella de agua y el uniforme completo','Bring a healthy snack, a water bottle and the full uniform','p_bring'],
-  ['No se permiten taches metálicos','No metal cleats allowed','p_cleats'],
-  ['Ceremonia de premios y cierre el miércoles 30: padres 11:30, ceremonia 11:45, certificados y Camp Winner','Awards and closing ceremony on Wednesday 30: parents 11:30, ceremony 11:45, certificates and Camp Winner','p_closing']]],
+  ['Contacto del camp: nombre y teléfono','Camp contact: name and phone','p_contact']]],
  [['Se pueden definir después','Can be defined later'],[
   ['Enlace de las fotos del camp (correo 4)','Camp photos link (email 4)','p_photos'],
   ['Próximo camp: fecha e información (correo 4)','Next camp: date and information (email 4)','p_next']]]
@@ -404,6 +399,6 @@ document.addEventListener('click',function(ev){
 idioma(LANG);
 })();
 </script>
-<script src="revision.js?v=2"></script>
+<script src="revision.js?v=3"></script>
 </body>
 </html>
