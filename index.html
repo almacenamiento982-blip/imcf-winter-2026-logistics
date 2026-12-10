@@ -171,8 +171,7 @@ var FIJOS=[
 ];
 /* id, tipo ('verano' prellenado | 'blanco'), bilingüe, etiqueta [es,en], valor de verano [en, es] */
 var CAMPOS=[
- ['wa_link','blanco',false,['Enlace del grupo de WhatsApp (grupo nuevo de invierno)','WhatsApp group link (new winter group)']],
- ['contact','blanco',false,['Contacto del camp (nombre y teléfono)','Camp contact (name and phone)']],
+ ['wa_link','blanco',false,['enlace del grupo: va solo en el correo','group link: sent in the email only']],
  ['arrival','verano',false,['Hora de llegada (domingo)','Arrival time (Sunday)'],['8:00 – 8:15 AM']],
  ['arrival2','verano',false,['Hora de llegada (lunes a miércoles)','Arrival time (Monday to Wednesday)'],['8:15 – 8:30 AM']],
  ['ceremony','verano',false,['Ceremonia de apertura (día 1)','Opening ceremony (day 1)'],['8:45 AM']],
@@ -202,8 +201,8 @@ function valor(id,l){var c=CAMPOS.filter(function(x){return x[0]===id})[0];if(c[
 /* ---------- WhatsApp ---------- */
 var WA=[
  {id:'w01',fecha:['lun 14 dic','Mon, Dec 14'],hora:'10:00 AM',t:['Bienvenida al grupo','Welcome to the group'],
-  en:'👋 *Welcome to the Inter Miami CF Winter Camp 2026 group!*\n\nWe are excited to have your player with us.\n\n📅 December 27–30 · 8:30 AM – 12:30 PM\n📍 '+VENUE+'\n👕 *Uniform pickup:* Saturday, December 26, 10:00 AM – 12:00 PM, at the venue\n✅ {checkin}\n\nIn this group we will share announcements, reminders and daily updates. Please keep it for camp information only.\n\nCamp contact: {contact}\n\n⚽ See you soon!',
-  es:'👋 *¡Bienvenidos al grupo del Inter Miami CF Winter Camp 2026!*\n\nNos alegra mucho tener a su jugador con nosotros.\n\n📅 27 al 30 de diciembre · 8:30 a. m. – 12:30 p. m.\n📍 '+VENUE+'\n👕 *Recogida de uniformes:* sábado 26 de diciembre, 10:00 a. m. – 12:00 p. m., en la sede\n✅ {checkin}\n\nEn este grupo compartiremos avisos, recordatorios y novedades de cada día. Por favor úsenlo solo para información del camp.\n\nContacto del camp: {contact}\n\n⚽ ¡Nos vemos pronto!'},
+  en:'👋 *Welcome to the Inter Miami CF Winter Camp 2026 group!*\n\nWe are excited to have your player with us.\n\n📅 December 27–30 · 8:30 AM – 12:30 PM\n📍 '+VENUE+'\n👕 *Uniform pickup:* Saturday, December 26, 10:00 AM – 12:00 PM, at the venue\n✅ {checkin}\n\nIn this group we will share announcements, reminders and daily updates. Please keep it for camp information only.\n\n⚽ See you soon!',
+  es:'👋 *¡Bienvenidos al grupo del Inter Miami CF Winter Camp 2026!*\n\nNos alegra mucho tener a su jugador con nosotros.\n\n📅 27 al 30 de diciembre · 8:30 a. m. – 12:30 p. m.\n📍 '+VENUE+'\n👕 *Recogida de uniformes:* sábado 26 de diciembre, 10:00 a. m. – 12:00 p. m., en la sede\n✅ {checkin}\n\nEn este grupo compartiremos avisos, recordatorios y novedades de cada día. Por favor úsenlo solo para información del camp.\n\n⚽ ¡Nos vemos pronto!'},
  {id:'w02',fecha:['lun 21 dic','Mon, Dec 21'],hora:'10:00 AM',t:['Falta una semana','One week to go'],
   en:'⏳ *One week to go!*\n\n👕 Uniform pickup: *this Saturday, December 26*, 10:00 AM – 12:00 PM\n✅ {checkin}\n📅 Camp starts *Sunday, December 27*\n🕗 Arrival: Sunday {arrival} · Monday to Wednesday {arrival2}\n\n🎒 *What to bring:* {bring}\n🛡️ {gear}\n👟 {cleats}\n\n🚗 {parking}',
   es:'⏳ *¡Falta una semana!*\n\n👕 Recogida de uniformes: *este sábado 26 de diciembre*, 10:00 a. m. – 12:00 p. m.\n✅ {checkin}\n📅 El camp empieza el *domingo 27 de diciembre*\n🕗 Llegada: domingo {arrival} · lunes a miércoles {arrival2}\n\n🎒 *Qué traer:* {bring}\n🛡️ {gear}\n👟 {cleats}\n\n🚗 {parking}'},
@@ -256,8 +255,8 @@ var WA=[
   en:'🧢 *Lost & found*\n\nWe have: {item}\n\nIf it belongs to your player, please ask our staff at drop-off or pick-up.',
   es:'🧢 *Objetos perdidos*\n\nTenemos: {item}\n\nSi es de su jugador, pídanlo a nuestro equipo a la llegada o a la salida.'},
  {id:'x4',extra:true,t:['Puntualidad en la salida','On-time pick-up'],
-  en:'🕧 *Friendly reminder*\n\nPick-up is at *{dismissal}*. Please be on time.\n👤 {authorization}\n\nCamp contact: {contact}',
-  es:'🕧 *Recordatorio*\n\nLa salida es a las *{dismissal}*. Les pedimos puntualidad.\n👤 {authorization}\n\nContacto del camp: {contact}'}
+  en:'🕧 *Friendly reminder*\n\nPick-up is at *{dismissal}*. Please be on time.\n👤 {authorization}',
+  es:'🕧 *Recordatorio*\n\nLa salida es a las *{dismissal}*. Les pedimos puntualidad.\n👤 {authorization}'}
 ];
 
 /* ---------- correos ---------- */
@@ -285,9 +284,9 @@ var EM=[
    +h2('Day 1 · Sunday, December 27','Arrival and opening ceremony')+lista(['Arrival: {arrival}. {group}','Opening ceremony: around {ceremony}. Parents are warmly invited; after the ceremony we kindly ask parents to leave so activities can begin.','Pick-up: {dismissal}','Monday to Wednesday: arrival {arrival2}, pick-up {dismissal}'])
    +h2('Day 4 · Wednesday, December 30','Awards and closing ceremony')+lista(['Parents are welcome to arrive at {closing_arrive}; the ceremony begins at {closing}.','Participation certificates and the Camp Winner announcement.'])
    +h2('Every day','What players bring')+lista(['{bring}','{cleats}','{gear}'])
-   +h2('Getting there','Entrance, parking and pick-up')+lista(['{parking}','{authorization}','{weather}','Camp contact: {contact}'])
+   +h2('Getting there','Entrance, parking and pick-up')+lista(['{parking}','{authorization}','{weather}'])
    +boton('Get directions',MAPA)+boton('Join our WhatsApp group','{wa_link}')+p('See you soon!<br>Inter Miami CF Camps Team')},
-  es:'Domingo 27: llegada {arrival} ({group}), ceremonia de apertura alrededor de las {ceremony} y salida {dismissal}. Lunes a miércoles: llegada {arrival2}. Miércoles 30: ceremonia de premios y cierre a las {closing} (padres desde las {closing_arrive}). Traer: {bring} {cleats} {gear} {parking} {authorization} {weather} Contacto: {contact}. Grupo de WhatsApp: {wa_link}'},
+  es:'Domingo 27: llegada {arrival} ({group}), ceremonia de apertura alrededor de las {ceremony} y salida {dismissal}. Lunes a miércoles: llegada {arrival2}. Miércoles 30: ceremonia de premios y cierre a las {closing} (padres desde las {closing_arrive}). Traer: {bring} {cleats} {gear} {parking} {authorization} {weather} Grupo de WhatsApp: {wa_link}'},
  {id:'e3',fecha:['mié 23 dic','Wed, Dec 23'],t:['3 · Recordatorio: uniformes este sábado','3 · Reminder: uniforms this Saturday'],img:'acc_s26_087.jpg',
   asunto:'Reminder: uniform pickup this Saturday, December 26',pre:'10 AM to 12 PM at the Florida Blue Training Center. Camp starts Sunday.',
   cuerpo:function(){return p('Hi Parents,')+p('A quick reminder before the holidays: <b>uniform pickup is this Saturday</b>, and camp starts the next day.')+caja(PICK)+boton('Get directions',MAPA)
@@ -319,7 +318,7 @@ function relleno(h,l){
   h=h.replace(/href="\{(\w+)\}"/g,function(m,id){var v=valor(id,l).trim();return 'href="'+(v?esc(v):'#'+id)+'"'});
   return h.replace(/\{(\w+)\}/g,function(m,id){var v=valor(id,l).trim();return v?esc(v):'<span style="'+MARCA+'">'+esc(hueco(id,l))+'</span>'})}
 function huecosBoton(h,l){   /* botón sin enlace: se marca en el propio botón */
-  return h.replace(/href="#(\w+)"([^>]*)>/g,function(m,id,r){return 'href="#"'+r+'><span style="'+MARCA+'">'+esc(hueco(id,l))+'</span> '})}
+  return h.replace(/href="#(\w+)"([^>]*)>/g,function(m,id,r){if(id==='wa_link')return 'href="#"'+r+'>';return 'href="#"'+r+'><span style="'+MARCA+'">'+esc(hueco(id,l))+'</span> '})}
 function correoHTML(c,envio){
   var cuerpo=huecosBoton(relleno(c.cuerpo(),'en'),'en'),res=relleno(c.es,'es');
   if(envio)cuerpo=cuerpo.replace('Hi Parents,','Hi [[FIRSTNAME OR "Parents"]],');
@@ -335,9 +334,6 @@ function correoHTML(c,envio){
 
 /* ---------- pendientes por confirmar ---------- */
 var PEND=[
- [['Datos que faltan para enviar los correos','Missing details needed to send the emails'],[
-  ['Enlace del grupo de WhatsApp (grupo nuevo de invierno)','WhatsApp group link (new winter group)','p_wa_link'],
-  ['Contacto del camp: nombre y teléfono','Camp contact: name and phone','p_contact']]],
  [['Se pueden definir después','Can be defined later'],[
   ['Enlace de las fotos del camp (correo 4)','Camp photos link (email 4)','p_photos'],
   ['Próximo camp: fecha e información (correo 4)','Next camp: date and information (email 4)','p_next']]]
